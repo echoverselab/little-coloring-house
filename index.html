@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f8f1"><meta name="description" content="慢慢涂，慢慢开心。一个清新治愈的萌系动物在线涂色游戏。"><title>小小涂色屋 · 慢慢涂，慢慢开心</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#home" aria-label="小小涂色屋首页"><span class="brand-mark">✿</span><span><b>小小涂色屋</b><small>COLOR A LITTLE JOY</small></span></a><nav><button class="nav-btn active" data-page="home">图案屋</button><button class="nav-btn" data-page="gallery">我的作品</button></nav><div class="top-right"><span class="leaf">✦</span><span id="starCount">0 颗星星</span></div></header>
+<main>
+<section id="homePage" class="page active">
+  <div class="hero"><div class="hero-copy"><span class="eyebrow">A LITTLE COLOR, A LOT OF JOY</span><h1>给今天，涂一点<span>小小的快乐</span></h1><p>挑一幅喜欢的小动物，选一种喜欢的颜色。<br>不赶时间，慢慢涂就很好。</p><div class="hero-tags"><span>☁️ 治愈放松</span><span>🎨 随心创作</span><span>🌱 随时保存</span></div></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hero-animal">🐰</div><span class="float flower">✿</span><span class="float sparkle">✧</span><span class="float heart">♡</span></div></div>
+  <div class="section-head"><div><span class="eyebrow">PICK YOUR FAVORITE</span><h2>今天想给谁涂色？</h2><p>每一幅小画，都是一段轻松时光。</p></div><div class="filter-row" id="filters"><button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="森林伙伴">森林伙伴</button><button class="filter" data-filter="软萌日常">软萌日常</button><button class="filter" data-filter="海洋朋友">海洋朋友</button></div></div>
+  <div class="art-grid" id="artGrid"></div>
+  <div class="home-note"><span>☘</span><div><b>没有标准答案，喜欢就是最好的颜色。</b><small>作品保存在当前设备的浏览器中，记得常回来看看它们。</small></div></div>
+</section>
+<section id="galleryPage" class="page"><div class="section-head gallery-heading"><div><span class="eyebrow">YOUR LITTLE MASTERPIECES</span><h2>我的小小作品集</h2><p>每一次涂色，都是值得收藏的好心情。</p></div><button class="soft-btn" id="backHome">＋ 再去涂一幅</button></div><div id="galleryGrid" class="art-grid"></div><div id="emptyGallery" class="empty-state"><span>🖍️</span><h3>这里还空空的</h3><p>去图案屋挑一幅喜欢的画，开始你的第一次创作吧。</p><button class="primary-btn" id="emptyGo">去挑图案</button></div></section>
+<section id="paintPage" class="page paint-page"><div class="paint-top"><button class="back-btn" id="backToHome">← 返回图案屋</button><div class="paint-title"><span class="eyebrow">YOUR COLORING TIME</span><h2 id="paintName">小兔子</h2></div><div class="mode-switch"><button class="mode-btn active" data-mode="free">自由涂色</button><button class="mode-btn" data-mode="number">数字填色</button></div></div>
+<div class="workspace"><aside class="tool-panel"><div class="panel-title"><span>🎨</span><b>选择颜色</b></div><div class="palette" id="palette"></div><div class="selected-color"><span id="selectedSwatch"></span><div><small>当前颜色</small><b id="selectedName">奶油黄</b></div></div><div class="tool-divider"></div><div class="tools-row"><button id="undoBtn" class="tool-btn" title="撤销">↶<small>撤销</small></button><button id="redoBtn" class="tool-btn" title="重做">↷<small>重做</small></button><button id="resetBtn" class="tool-btn" title="重置">⟲<small>重置</small></button></div><div class="tool-hint" id="modeHint">点选颜色，再点击图案里的区域填色。</div><div class="progress-card"><div class="progress-label"><b>涂色进度</b><strong id="progressText">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div><small id="progressDetail">还没开始呢，选个颜色试试！</small></div></aside>
+<div class="canvas-area"><div class="canvas-toolbar"><span id="canvasCaption">小兔子的春日花园</span><div><button class="icon-btn" id="zoomOut" title="缩小">－</button><button class="icon-btn" id="zoomIn" title="放大">＋</button><button class="icon-btn" id="downloadBtn" title="保存图片">↓ 保存</button></div></div><div class="drawing-board"><div id="drawingMount" class="drawing-mount"></div><div class="canvas-tip" id="canvasTip">✿ 点击任意封闭区域，给它涂上颜色吧</div></div><div class="mobile-palette" id="mobilePalette"></div></div>
+<aside class="side-panel"><div class="panel-title"><span>🌷</span><b>小小目标</b></div><div class="goal-card"><div class="goal-emoji" id="goalEmoji">🐰</div><b id="goalTitle">给小兔子穿上春天的颜色</b><p>不用着急，按照自己的喜好慢慢完成它。</p></div><div class="number-legend" id="numberLegend" hidden><b>数字颜色提示</b><div id="legendItems"></div></div><div class="side-actions"><button class="primary-btn" id="finishBtn">完成作品 ✨</button><button class="soft-btn full" id="saveProgressBtn">保存进度</button></div><p class="privacy-note">🔒 作品仅保存在你的设备中</p></aside></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="finishModal"><div class="finish-modal"><button class="modal-close" id="closeModal">×</button><div class="confetti">✿ ✧ 🌼 ✧ ✿</div><h2>完成了一幅小小作品！</h2><p>你给今天添了一点颜色，也给自己留了一份好心情。</p><div class="result-preview" id="resultPreview"></div><div class="modal-actions"><button class="primary-btn" id="downloadFinal">保存作品 PNG</button><button class="soft-btn" id="continuePaint">再调整一下</button></div></div></div>
+<footer>Made with ♡ · 小小涂色屋 <span>慢慢涂，慢慢开心</span></footer>
+<script src="app.js"></script>
+</body></html>
